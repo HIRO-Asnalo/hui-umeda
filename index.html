@@ -194,6 +194,34 @@
       color: var(--color-gold) !important;
     }
 
+    .nav-mobile-tel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: opacity 0.3s;
+    }
+
+    .nav-mobile-tel:hover { opacity: 0.7; }
+
+    .nav-mobile-tel-num {
+      font-family: var(--font-en);
+      font-size: 28px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .nav-mobile-tel-label {
+      font-family: var(--font-en-sans);
+      font-size: 9px;
+      font-weight: 200;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+
     /* ─────────────────────────────────────
        Hero
     ───────────────────────────────────── */
@@ -1308,6 +1336,10 @@
     <a href="#staff" class="mobile-nav-link">Staff</a>
     <a href="#info" class="mobile-nav-link">Access</a>
     <a href="https://beauty.hotpepper.jp/slnH000636837/" target="_blank" rel="noopener" class="mobile-nav-link nav-mobile-reserve">Reserve</a>
+    <a href="tel:0668677616" class="mobile-nav-tel">
+      <span class="mobile-nav-tel-num">06-6867-7616</span>
+      <span class="mobile-nav-tel-label">電話予約</span>
+    </a>
   </div>
 
   <!-- ─ Hero ─ -->
