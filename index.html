@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a18">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Hui. | 梅田・縮毛矯正&amp;髪質改善特化サロン</title>
+  <meta name="description" content="累計一万人以上を美髪に導いた梅田の縮毛矯正&amp;髪質改善特化サロン。マンツーマン対応のプライベート空間で、あなたの髪を変える。">
+  <meta property="og:title" content="Hui. | 梅田・縮毛矯正&amp;髪質改善特化サロン">
+  <meta property="og:description" content="累計一万人以上を美髪に導いた梅田の縮毛矯正&amp;髪質改善特化サロン。マンツーマン対応のプライベート空間で、あなたの髪を変える。">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+JP:wght@300;400;500&family=Josefin+Sans:wght@100;200;300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #fafaf8;
+      --color-white: #ffffff;
+      --color-black: #1a1a1a;
+      --color-gray-100: #f5f5f3;
+      --color-gray-200: #e8e8e4;
+      --color-gray-400: #a0a09a;
+      --color-gray-600: #6b6b65;
+      --color-accent: #b8a898;
+      --color-accent-light: #d4c8bc;
+      --color-gold: #c9a96e;
+      --font-en: 'Cormorant Garamond', serif;
+      --font-en-sans: 'Josefin Sans', sans-serif;
+      --font-jp: 'Noto Serif JP', serif;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-jp);
+      background-color: var(--color-bg);
+      color: var(--color-black);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    /* ─────────────────────────────────────
+       Navigation
+    ───────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 48px;
+      transition: all 0.4s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(250, 250, 248, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 14px 48px;
+      border-bottom: 1px solid var(--color-gray-200);
+    }
+
+    .nav-logo {
+      font-family: var(--font-en);
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      color: var(--color-white);
+      text-decoration: none;
+      transition: color 0.3s;
+      z-index: 201;
+    }
+
+    nav.scrolled .nav-logo { color: var(--color-black); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-en-sans);
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    nav.scrolled .nav-links a { color: var(--color-gray-600); }
+    .nav-links a:hover { color: var(--color-white); }
+    nav.scrolled .nav-links a:hover { color: var(--color-black); }
+
+    .nav-reserve {
+      font-family: var(--font-en-sans);
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-white);
+      border: 1px solid rgba(255,255,255,0.55);
+      padding: 10px 22px;
+      text-decoration: none;
+      transition: all 0.3s;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    nav.scrolled .nav-reserve { color: var(--color-black); border-color: var(--color-black); }
+    .nav-reserve:hover { background: var(--color-white); color: var(--color-black); }
+    nav.scrolled .nav-reserve:hover { background: var(--color-black); color: var(--color-white); }
+
+    /* Mobile hamburger */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 10px;
+      z-index: 201;
+      background: none;
+      border: none;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: var(--color-white);
+      transition: all 0.3s ease;
+    }
+
+    nav.scrolled .nav-hamburger span { background: var(--color-black); }
+
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* Mobile menu overlay */
+    .nav-mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15,15,13,0.97);
+      z-index: 199;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+    }
+
+    .nav-mobile-menu.open { display: flex; }
+
+    .nav-mobile-menu a {
+      font-family: var(--font-en);
+      font-size: 36px;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-mobile-menu a:hover { color: var(--color-gold); }
+
+    .nav-mobile-reserve {
+      font-family: var(--font-en-sans) !important;
+      font-size: 12px !important;
+      letter-spacing: 0.3em !important;
+      text-transform: uppercase;
+      border: 1px solid rgba(201,169,110,0.6) !important;
+      padding: 16px 40px !important;
+      color: var(--color-gold) !important;
+    }
+
+    /* ─────────────────────────────────────
+       Hero
+    ───────────────────────────────────── */
+    .hero {
+      position: relative;
+      height: 100dvh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #1a1a18;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0d0d0b 0%, #1e1c18 30%, #2a2620 60%, #1a1614 100%);
+    }
+
+    .hero-texture {
+      position: absolute;
+      inset: 0;
+      opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c9a96e' fill-opacity='1'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-deco-line {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1px;
+      height: 180px;
+      background: linear-gradient(to bottom, transparent, rgba(201,169,110,0.5), transparent);
+    }
+
+    .hero-deco-line.left { left: 72px; }
+    .hero-deco-line.right { right: 72px; }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+      color: var(--color-white);
+      z-index: 1;
+      padding: 0 24px;
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-en-sans);
+      font-size: 10px;
+      font-weight: 200;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      width: 32px;
+      height: 1px;
+      background: var(--color-gold);
+      opacity: 0.5;
+    }
+
+    .hero-title {
+      font-family: var(--font-en);
+      font-size: clamp(80px, 18vw, 160px);
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle-en {
+      font-family: var(--font-en-sans);
+      font-size: clamp(9px, 2vw, 13px);
+      font-weight: 100;
+      letter-spacing: 0.6em;
+      text-transform: uppercase;
+      color: var(--color-accent-light);
+      margin-bottom: 32px;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-jp);
+      font-size: clamp(12px, 3vw, 15px);
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.15em;
+      margin-bottom: 52px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-en-sans);
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-white);
+      text-decoration: none;
+      padding: 18px 48px;
+      border: 1px solid rgba(201,169,110,0.55);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      min-height: 54px;
+    }
+
+    .hero-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--color-gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .hero-cta:hover::before { transform: scaleX(1); }
+    .hero-cta span { position: relative; }
+
+    .hero-scroll-indicator {
+      position: absolute;
+      bottom: max(32px, env(safe-area-inset-bottom) + 24px);
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 56px;
+      background: linear-gradient(to bottom, rgba(201,169,110,0.6), transparent);
+      animation: scrollAnim 2s ease-in-out infinite;
+    }
+
+    .hero-scroll-label {
+      font-family: var(--font-en-sans);
+      font-size: 8px;
+      font-weight: 200;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+
+    @keyframes scrollAnim {
+      0%,100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.1); }
+    }
+
+    /* ─────────────────────────────────────
+       Shared Section Styles
+    ───────────────────────────────────── */
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    .section-label {
+      font-family: var(--font-en-sans);
+      font-size: 9px;
+      font-weight: 200;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: var(--font-en);
+      font-size: clamp(40px, 6vw, 64px);
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      line-height: 1.05;
+      margin-bottom: 6px;
+    }
+
+    .section-title-jp {
+      font-family: var(--font-jp);
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--color-gray-600);
+      letter-spacing: 0.2em;
+      margin-bottom: 48px;
+    }
+
+    /* ─────────────────────────────────────
+       About
+    ───────────────────────────────────── */
+    .about {
+      padding: 120px 0;
+      background: var(--color-white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+    }
+
+    .about-visual-inner {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, #ece8e1 0%, #d8d0c6 50%, #ccc4b8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-visual-text {
+      font-family: var(--font-en);
+      font-size: 100px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.02em;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: -18px;
+      right: -18px;
+      width: 110px;
+      height: 110px;
+      background: var(--color-gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .about-badge-score {
+      font-family: var(--font-en);
+      font-size: 28px;
+      font-weight: 300;
+      color: white;
+      line-height: 1;
+    }
+
+    .about-badge-label {
+      font-family: var(--font-en-sans);
+      font-size: 7px;
+      font-weight: 200;
+      letter-spacing: 0.25em;
+      color: rgba(255,255,255,0.8);
+      text-transform: uppercase;
+    }
+
+    .about-numbers {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .about-num-item { display: flex; flex-direction: column; gap: 4px; }
+
+    .about-num {
+      font-family: var(--font-en);
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 300;
+      color: var(--color-gold);
+      line-height: 1;
+    }
+
+    .about-num sup { font-size: 0.45em; vertical-align: super; }
+
+    .about-num-label {
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--color-gray-600);
+      letter-spacing: 0.08em;
+    }
+
+    .about-divider {
+      width: 36px;
+      height: 1px;
+      background: var(--color-gold);
+      margin: 28px 0;
+    }
+
+    .about-text {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--color-gray-600);
+      line-height: 2.1;
+      margin-bottom: 20px;
+    }
+
+    /* ─────────────────────────────────────
+       Concept
+    ───────────────────────────────────── */
+    .concept {
+      padding: 120px 0;
+      background: var(--color-black);
+      color: var(--color-white);
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .concept-heading {
+      font-family: var(--font-en);
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      margin-bottom: 32px;
+    }
+
+    .concept-heading em {
+      font-style: italic;
+      color: var(--color-gold);
+    }
+
+    .concept-body {
+      font-size: 14px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      line-height: 2.2;
+      margin-bottom: 40px;
+    }
+
+    .concept-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .concept-feature {
+      padding: 28px 24px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: all 0.3s;
+    }
+
+    .concept-feature:hover {
+      background: rgba(201,169,110,0.07);
+      border-color: rgba(201,169,110,0.18);
+    }
+
+    .concept-feature-icon {
+      font-size: 22px;
+      color: var(--color-gold);
+      margin-bottom: 10px;
+    }
+
+    .concept-feature-title {
+      font-size: 13px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .concept-feature-text {
+      font-size: 11px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.38);
+      line-height: 1.7;
+    }
+
+    /* ─────────────────────────────────────
+       Menu
+    ───────────────────────────────────── */
+    .menu {
+      padding: 120px 0;
+      background: var(--color-bg);
+    }
+
+    .menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 64px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .menu-card {
+      background: var(--color-white);
+      padding: 44px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .menu-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--color-gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .menu-card:hover::after { transform: scaleX(1); }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 48px rgba(0,0,0,0.07);
+    }
+
+    .menu-card-num {
+      font-family: var(--font-en-sans);
+      font-size: 10px;
+      font-weight: 200;
+      letter-spacing: 0.35em;
+      color: var(--color-accent);
+      margin-bottom: 20px;
+    }
+
+    .menu-tag {
+      display: inline-block;
+      font-family: var(--font-en-sans);
+      font-size: 8px;
+      font-weight: 200;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      background: var(--color-gold);
+      color: white;
+      padding: 3px 10px;
+      margin-bottom: 12px;
+    }
+
+    .menu-card-title {
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .menu-card-desc {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--color-gray-600);
+      line-height: 1.9;
+      margin-bottom: 28px;
+    }
+
+    .menu-card-price {
+      font-family: var(--font-en);
+      font-size: 26px;
+      font-weight: 300;
+      color: var(--color-gold);
+    }
+
+    .menu-card-price span {
+      font-family: var(--font-en-sans);
+      font-size: 9px;
+      font-weight: 200;
+      letter-spacing: 0.18em;
+      color: var(--color-gray-400);
+      margin-left: 3px;
+    }
+
+    .menu-card.featured {
+      background: var(--color-black);
+    }
+
+    .menu-card.featured .menu-card-title { color: white; }
+    .menu-card.featured .menu-card-desc { color: rgba(255,255,255,0.45); }
+    .menu-card.featured .menu-card-num { color: var(--color-gold); }
+
+    /* ─────────────────────────────────────
+       Review
+    ───────────────────────────────────── */
+    .review {
+      padding: 120px 0;
+      background: var(--color-white);
+    }
+
+    .review-header {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+
+    .review-score-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .review-score-num {
+      font-family: var(--font-en);
+      font-size: 80px;
+      font-weight: 300;
+      color: var(--color-black);
+      line-height: 1;
+    }
+
+    .review-score-denom {
+      font-family: var(--font-en);
+      font-size: 24px;
+      font-weight: 300;
+      color: var(--color-gray-400);
+    }
+
+    .review-stars {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      margin-bottom: 8px;
+      color: var(--color-gold);
+      font-size: 18px;
+    }
+
+    .review-count {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--color-gray-400);
+      letter-spacing: 0.1em;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .review-card {
+      background: var(--color-gray-100);
+      padding: 40px 32px;
+      position: relative;
+    }
+
+    .review-quote {
+      font-family: var(--font-en);
+      font-size: 56px;
+      font-weight: 300;
+      color: var(--color-gold);
+      opacity: 0.25;
+      position: absolute;
+      top: 12px;
+      left: 24px;
+      line-height: 1;
+    }
+
+    .review-text {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--color-gray-600);
+      line-height: 2.1;
+      margin-bottom: 24px;
+      padding-top: 18px;
+    }
+
+    .review-author {
+      font-family: var(--font-en-sans);
+      font-size: 9px;
+      font-weight: 200;
+      letter-spacing: 0.3em;
+      color: var(--color-accent);
+    }
+
+    /* ─────────────────────────────────────
+       Staff
+    ───────────────────────────────────── */
+    .staff {
+      padding: 120px 0;
+      background: var(--color-bg);
+    }
+
+    .staff-header {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+
+    .staff-header .section-title-jp { text-align: center; }
+
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .staff-card {
+      background: var(--color-white);
+      overflow: hidden;
+    }
+
+    .staff-visual {
+      aspect-ratio: 3/4;
+      background: linear-gradient(160deg, #e2ddd6, #cdc6bc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .staff-visual-text {
+      font-family: var(--font-en);
+      font-size: 60px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .staff-body { padding: 28px 28px 32px; }
+
+    .staff-role {
+      font-family: var(--font-en-sans);
+      font-size: 9px;
+      font-weight: 200;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin-bottom: 7px;
+    }
+
+    .staff-name-jp {
+      font-family: var(--font-jp);
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      margin-bottom: 3px;
+    }
+
+    .staff-name-en {
+      font-family: var(--font-en);
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--color-gray-400);
+      letter-spacing: 0.1em;
+      margin-bottom: 14px;
+    }
+
+    .staff-career {
+      font-family: var(--font-en-sans);
+      font-size: 9px;
+      font-weight: 200;
+      letter-spacing: 0.2em;
+      color: var(--color-accent);
+      margin-bottom: 10px;
+    }
+
+    .staff-bio {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--color-gray-600);
+      line-height: 1.9;
+    }
+
+    /* ─────────────────────────────────────
+       Info / Access
+    ───────────────────────────────────── */
+    .info {
+      padding: 120px 0;
+      background: var(--color-black);
+      color: var(--color-white);
+    }
+
+    .info .section-inner { max-width: 1200px; }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .info-section-label {
+      font-family: var(--font-en-sans);
+      font-size: 9px;
+      font-weight: 200;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin-bottom: 14px;
+    }
+
+    .info-title {
+      font-family: var(--font-en);
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .info-title-jp {
+      font-size: 12px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.2em;
+      margin-bottom: 44px;
+    }
+
+    .info-table { width: 100%; border-collapse: collapse; }
+
+    .info-table tr { border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+    .info-table td {
+      padding: 18px 0;
+      vertical-align: top;
+    }
+
+    .info-table td:first-child {
+      font-family: var(--font-en-sans);
+      font-size: 9px;
+      font-weight: 200;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      width: 110px;
+      padding-top: 20px;
+    }
+
+    .info-table td:last-child {
+      font-size: 14px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.8;
+    }
+
+    .info-sub {
+      font-size: 12px;
+      color: rgba(255,255,255,0.35);
+      margin-top: 4px;
+    }
+
+    .info-cta {
+      margin-top: 44px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-en-sans);
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      background: var(--color-gold);
+      color: white;
+      padding: 18px 36px;
+      text-decoration: none;
+      transition: background 0.3s;
+      min-height: 54px;
+    }
+
+    .btn-primary:hover { background: #b89050; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-en-sans);
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.6);
+      padding: 18px 36px;
+      text-decoration: none;
+      transition: all 0.3s;
+      min-height: 54px;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(255,255,255,0.5);
+      color: white;
+    }
+
+    .info-map {
+      aspect-ratio: 4/3;
+      background: #1a1a18;
+      border: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      text-align: center;
+      padding: 32px;
+    }
+
+    .info-map-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--color-gold);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(201,169,110,0.4); }
+      50% { box-shadow: 0 0 0 16px rgba(201,169,110,0); }
+    }
+
+    .info-map-label {
+      font-family: var(--font-en-sans);
+      font-size: 9px;
+      font-weight: 200;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.2);
+    }
+
+    .info-map-address {
+      font-size: 11px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.05em;
+      line-height: 1.7;
+    }
+
+    .info-map-link {
+      font-family: var(--font-en-sans);
+      font-size: 9px;
+      font-weight: 200;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(201,169,110,0.3);
+      padding-bottom: 2px;
+      transition: border-color 0.3s;
+    }
+
+    .info-map-link:hover { border-color: var(--color-gold); }
+
+    /* ─────────────────────────────────────
+       Footer
+    ───────────────────────────────────── */
+    footer {
+      background: #0c0c0a;
+      padding: 72px 0 max(36px, env(safe-area-inset-bottom) + 24px);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    .footer-logo {
+      font-family: var(--font-en);
+      font-size: 38px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 0.12em;
+      margin-bottom: 6px;
+    }
+
+    .footer-tagline {
+      font-size: 11px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.28);
+      letter-spacing: 0.18em;
+      margin-bottom: 48px;
+    }
+
+    .footer-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.05);
+      margin-bottom: 28px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy {
+      font-family: var(--font-en-sans);
+      font-size: 9px;
+      font-weight: 200;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.18);
+    }
+
+    .footer-hp {
+      font-family: var(--font-en-sans);
+      font-size: 9px;
+      font-weight: 200;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.18);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-hp:hover { color: var(--color-gold); }
+
+    /* ─────────────────────────────────────
+       Floating Reserve Button (mobile)
+    ───────────────────────────────────── */
+    .float-reserve {
+      display: none;
+      position: fixed;
+      bottom: max(20px, env(safe-area-inset-bottom) + 16px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 150;
+      width: calc(100% - 48px);
+      max-width: 360px;
+      background: var(--color-gold);
+      color: white;
+      text-align: center;
+      font-family: var(--font-en-sans);
+      font-size: 11px;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 18px 24px;
+      min-height: 54px;
+      border-radius: 0;
+      box-shadow: 0 8px 32px rgba(201,169,110,0.3);
+      transition: background 0.3s;
+    }
+
+    .float-reserve:hover { background: #b89050; }
+
+    /* ─────────────────────────────────────
+       Scroll Animation
+    ───────────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .d1 { transition-delay: 0.1s; }
+    .d2 { transition-delay: 0.2s; }
+    .d3 { transition-delay: 0.3s; }
+    .d4 { transition-delay: 0.4s; }
+
+    /* ─────────────────────────────────────
+       RESPONSIVE — Tablet (max 1024px)
+    ───────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .section-inner { padding: 0 36px; }
+      .info .section-inner { padding: 0 36px; }
+      .footer-inner { padding: 0 36px; }
+      nav { padding: 20px 36px; }
+      nav.scrolled { padding: 14px 36px; }
+      .hero-deco-line { display: none; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { gap: 56px; }
+      .concept-grid { gap: 56px; }
+      .info-grid { gap: 56px; }
+    }
+
+    /* ─────────────────────────────────────
+       RESPONSIVE — Mobile (max 768px)
+    ───────────────────────────────────── */
+    @media (max-width: 768px) {
+      /* Nav */
+      nav { padding: 18px 24px; }
+      nav.scrolled { padding: 13px 24px; }
+      .nav-links { display: none; }
+      .nav-reserve.desktop-only { display: none; }
+      .nav-hamburger { display: flex; }
+
+      /* Section */
+      .section-inner { padding: 0 24px; }
+      .info .section-inner { padding: 0 24px; }
+      .footer-inner { padding: 0 24px; }
+
+      /* Hero */
+      .hero-title { font-size: clamp(72px, 22vw, 110px); }
+
+      /* About */
+      .about { padding: 80px 0 100px; }
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .about-visual {
+        aspect-ratio: 4/3;
+        margin-bottom: 48px;
+      }
+      .about-badge {
+        bottom: -14px;
+        right: -4px;
+        width: 88px;
+        height: 88px;
+      }
+      .about-badge-score { font-size: 22px; }
+      .about-numbers { gap: 28px; }
+
+      /* Concept */
+      .concept { padding: 80px 0; }
+      .concept-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+      .concept-features { grid-template-columns: 1fr 1fr; }
+
+      /* Menu */
+      .menu { padding: 80px 0 120px; }
+      .menu-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        margin-bottom: 40px;
+      }
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-card { padding: 36px 28px; }
+
+      /* Review */
+      .review { padding: 80px 0; }
+      .review-grid { grid-template-columns: 1fr; }
+      .review-score-num { font-size: 64px; }
+
+      /* Staff */
+      .staff { padding: 80px 0; }
+      .staff-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+      }
+
+      /* Info */
+      .info { padding: 80px 0 100px; }
+      .info-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+      .info-map { display: none; }
+      .info-cta { flex-direction: column; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+
+      /* Footer */
+      footer { padding: 56px 0 100px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+
+      /* Float button */
+      .float-reserve { display: flex; align-items: center; justify-content: center; }
+    }
+
+    /* ─────────────────────────────────────
+       RESPONSIVE — Small Mobile (max 400px)
+    ───────────────────────────────────── */
+    @media (max-width: 400px) {
+      .hero-title { font-size: clamp(60px, 20vw, 90px); }
+      .concept-features { grid-template-columns: 1fr; }
+      .about-numbers { flex-wrap: wrap; gap: 20px; }
+      .section-inner { padding: 0 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─ Navigation ─ -->
+  <nav id="nav">
+    <a href="#" class="nav-logo">Hui.</a>
+    <ul class="nav-links">
+      <li><a href="#about">Salon</a></li>
+      <li><a href="#concept">Concept</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#staff">Staff</a></li>
+      <li><a href="#info">Access</a></li>
+    </ul>
+    <a href="https://beauty.hotpepper.jp/slnH000636837/" target="_blank" rel="noopener" class="nav-reserve desktop-only">Reserve</a>
+    <button class="nav-hamburger" id="hamburger" aria-label="メニューを開く">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="nav-mobile-menu" id="mobileMenu">
+    <a href="#about" class="mobile-nav-link">Salon</a>
+    <a href="#concept" class="mobile-nav-link">Concept</a>
+    <a href="#menu" class="mobile-nav-link">Menu</a>
+    <a href="#staff" class="mobile-nav-link">Staff</a>
+    <a href="#info" class="mobile-nav-link">Access</a>
+    <a href="https://beauty.hotpepper.jp/slnH000636837/" target="_blank" rel="noopener" class="mobile-nav-link nav-mobile-reserve">Reserve</a>
+  </div>
+
+  <!-- ─ Hero ─ -->
+  <section class="hero" id="top">
+    <div class="hero-bg"></div>
+    <div class="hero-texture"></div>
+    <div class="hero-deco-line left"></div>
+    <div class="hero-deco-line right"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Umeda, Osaka</p>
+      <h1 class="hero-title">Hui.</h1>
+      <p class="hero-subtitle-en">Hair Design Studio</p>
+      <p class="hero-tagline">縮毛矯正 &amp; 髪質改善特化サロン</p>
+      <a href="https://beauty.hotpepper.jp/slnH000636837/" target="_blank" rel="noopener" class="hero-cta">
+        <span>ご予約はこちら</span>
+      </a>
+    </div>
+    <div class="hero-scroll-indicator">
+      <div class="hero-scroll-line"></div>
+      <p class="hero-scroll-label">Scroll</p>
+    </div>
+  </section>
+
+  <!-- ─ About ─ -->
+  <section class="about" id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-visual fade-in">
+          <div class="about-visual-inner">
+            <div class="about-visual-text">Hui.</div>
+          </div>
+          <div class="about-badge">
+            <span class="about-badge-score">4.81</span>
+            <span class="about-badge-label">Rating</span>
+          </div>
+        </div>
+        <div>
+          <p class="section-label fade-in">About Us</p>
+          <h2 class="section-title fade-in">The Art of<br>Beautiful Hair</h2>
+          <p class="section-title-jp fade-in">美しい髪のための専門サロン</p>
+          <div class="about-numbers fade-in">
+            <div class="about-num-item">
+              <span class="about-num">1<sup>万+</sup></span>
+              <span class="about-num-label">累計施術実績</span>
+            </div>
+            <div class="about-num-item">
+              <span class="about-num">167</span>
+              <span class="about-num-label">口コミ件数</span>
+            </div>
+            <div class="about-num-item">
+              <span class="about-num">12</span>
+              <span class="about-num-label">年のキャリア</span>
+            </div>
+          </div>
+          <div class="about-divider fade-in"></div>
+          <p class="about-text fade-in">
+            Hui.（フイ）は、梅田に位置する縮毛矯正・髪質改善に特化したプライベートサロンです。累計一万人以上のお客様の髪を美しく変えてきた実績と技術で、あなた本来の髪の可能性を引き出します。
+          </p>
+          <p class="about-text fade-in d1">
+            白を基調とした静かな空間で、マンツーマンの丁寧な対応を。全席Netflix完備のプライベートな時間の中、ただリラックスしてお過ごしください。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─ Concept ─ -->
+  <section class="concept" id="concept">
+    <div class="section-inner">
+      <div class="concept-grid">
+        <div>
+          <p class="section-label fade-in" style="color:var(--color-gold)">Our Concept</p>
+          <h2 class="concept-heading fade-in">
+            Your Hair,<br><em>Transformed.</em>
+          </h2>
+          <p class="concept-body fade-in">
+            縮毛矯正は、技術と感性が交わるところに、本当の美しさが生まれます。Hui.では、一人ひとりの髪質・ダメージ・ライフスタイルを深く理解した上で、最適なアプローチで施術を行います。<br><br>
+            美容師歴12年のオーナーが、あなたの髪と向き合います。
+          </p>
+          <a href="https://beauty.hotpepper.jp/slnH000636837/" target="_blank" rel="noopener" class="btn-primary fade-in">ご予約・メニューを見る</a>
+        </div>
+        <div class="concept-features">
+          <div class="concept-feature fade-in">
+            <div class="concept-feature-icon">✦</div>
+            <div class="concept-feature-title">マンツーマン対応</div>
+            <div class="concept-feature-text">担当者が最初から最後まで一貫して対応</div>
+          </div>
+          <div class="concept-feature fade-in d1">
+            <div class="concept-feature-icon">✧</div>
+            <div class="concept-feature-title">プライベート空間</div>
+            <div class="concept-feature-text">白を基調とした静かな非日常空間</div>
+          </div>
+          <div class="concept-feature fade-in d2">
+            <div class="concept-feature-icon">▷</div>
+            <div class="concept-feature-title">Netflix完備</div>
+            <div class="concept-feature-text">施術中も好きなコンテンツをご鑑賞</div>
+          </div>
+          <div class="concept-feature fade-in d3">
+            <div class="concept-feature-icon">◇</div>
+            <div class="concept-feature-title">髪質改善特化</div>
+            <div class="concept-feature-text">縮毛矯正・トリートメントの専門技術</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─ Menu ─ -->
+  <section class="menu" id="menu">
+    <div class="section-inner">
+      <div class="menu-header">
+        <div>
+          <p class="section-label fade-in">Menu &amp; Price</p>
+          <h2 class="section-title fade-in">Services</h2>
+          <p class="section-title-jp fade-in">メニュー・料金</p>
+        </div>
+        <a href="https://beauty.hotpepper.jp/slnH000636837/" target="_blank" rel="noopener" class="btn-primary fade-in" style="white-space:nowrap">全メニューを見る</a>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card fade-in">
+          <p class="menu-card-num">01</p>
+          <span class="menu-tag">Signature</span>
+          <h3 class="menu-card-title">髪質改善 × 美髪矯正</h3>
+          <p class="menu-card-desc">最上位の縮毛矯正。髪質から根本的に変えるHui.の看板メニュー。</p>
+          <div class="menu-card-price">¥25,000<span>tax incl.</span></div>
+        </div>
+        <div class="menu-card featured fade-in d1">
+          <p class="menu-card-num">02</p>
+          <span class="menu-tag">Popular</span>
+          <h3 class="menu-card-title">縮毛矯正 + トリートメント</h3>
+          <p class="menu-card-desc">縮毛矯正とトリートメントを組み合わせた最も人気のセットメニュー。</p>
+          <div class="menu-card-price">¥22,500<span>〜</span></div>
+        </div>
+        <div class="menu-card fade-in d2">
+          <p class="menu-card-num">03</p>
+          <h3 class="menu-card-title">イルミナカラー + 髪質改善</h3>
+          <p class="menu-card-desc">透明感あるイルミナカラーと髪質改善を同時に。</p>
+          <div class="menu-card-price">¥14,500<span>〜</span></div>
+        </div>
+        <div class="menu-card fade-in d3">
+          <p class="menu-card-num">04</p>
+          <h3 class="menu-card-title">カット</h3>
+          <p class="menu-card-desc">骨格・毛流れに合わせた的確なカット。スタイリングしやすい髪型に。</p>
+          <div class="menu-card-price">¥4,000<span>〜</span></div>
+        </div>
+        <div class="menu-card fade-in d1">
+          <p class="menu-card-num">05</p>
+          <h3 class="menu-card-title">ヘッドスパ</h3>
+          <p class="menu-card-desc">頭皮環境を整え、髪の土台をつくるスキャルプケア。</p>
+          <div class="menu-card-price">¥3,000<span>〜</span></div>
+        </div>
+        <div class="menu-card fade-in d2">
+          <p class="menu-card-num">06</p>
+          <h3 class="menu-card-title">その他メニュー</h3>
+          <p class="menu-card-desc">ご要望に合わせてご提案します。まずはお気軽にご相談ください。</p>
+          <div class="menu-card-price" style="font-size:18px; padding-top:6px">お問い合わせ</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─ Review ─ -->
+  <section class="review" id="review">
+    <div class="section-inner">
+      <div class="review-header fade-in">
+        <p class="section-label" style="text-align:center">Customer Review</p>
+        <div class="review-score-row">
+          <div class="review-score-num">4.81</div>
+          <div class="review-score-denom">/5</div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-count">167件の口コミ（HotPepper Beauty）</p>
+      </div>
+      <div class="review-grid">
+        <div class="review-card fade-in">
+          <div class="review-quote">"</div>
+          <p class="review-text">縮毛矯正でこんなに自然に仕上がったのは初めてです。硬くなりがちなのに、ふわっとしていてびっくりしました。また絶対来ます。</p>
+          <p class="review-author">— Customer Review</p>
+        </div>
+        <div class="review-card fade-in d1">
+          <div class="review-quote">"</div>
+          <p class="review-text">マンツーマンで最初から最後まで丁寧に対応していただき、プライベートな空間がとても居心地よかったです。Netflixを見ながらリラックスできました。</p>
+          <p class="review-author">— Customer Review</p>
+        </div>
+        <div class="review-card fade-in d2">
+          <div class="review-quote">"</div>
+          <p class="review-text">髪質改善を何度かお願いしていますが、毎回仕上がりが良くて感動します。オーナーさんの知識と技術への信頼感が半端ないです。</p>
+          <p class="review-author">— Customer Review</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─ Staff ─ -->
+  <section class="staff" id="staff">
+    <div class="section-inner">
+      <div class="staff-header">
+        <p class="section-label fade-in">Our Team</p>
+        <h2 class="section-title fade-in">Staff</h2>
+        <p class="section-title-jp fade-in">スタッフ紹介</p>
+      </div>
+      <div class="staff-grid">
+        <div class="staff-card fade-in">
+          <div class="staff-visual">
+            <div class="staff-visual-text">M.</div>
+          </div>
+          <div class="staff-body">
+            <p class="staff-role">Owner / Stylist</p>
+            <h3 class="staff-name-jp">中川 将彰</h3>
+            <p class="staff-name-en">Masaaki Nakagawa</p>
+            <p class="staff-career">Experience 12 Years</p>
+            <p class="staff-bio">美容師歴12年。縮毛矯正・髪質改善を専門とし、累計一万人以上の髪を担当。Hui.オーナー。お客様一人ひとりの髪質に向き合い、最適な施術を提案します。</p>
+          </div>
+        </div>
+        <div class="staff-card fade-in d1">
+          <div class="staff-visual">
+            <div class="staff-visual-text">St.</div>
+          </div>
+          <div class="staff-body">
+            <p class="staff-role">Stylist</p>
+            <h3 class="staff-name-jp">スタイリスト</h3>
+            <p class="staff-name-en">Stylist</p>
+            <p class="staff-career">Experienced Professional</p>
+            <p class="staff-bio">経験豊富なスタイリストが在籍。カラー・カット・トリートメントなど幅広いメニューに対応。お気軽にご相談ください。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─ Info ─ -->
+  <section class="info" id="info">
+    <div class="section-inner">
+      <div class="info-grid">
+        <div>
+          <p class="info-section-label fade-in">Access &amp; Info</p>
+          <h2 class="info-title fade-in">Find Us</h2>
+          <p class="info-title-jp fade-in">店舗情報・アクセス</p>
+          <table class="info-table">
+            <tr>
+              <td>Salon</td>
+              <td>フイ 梅田（Hui.）</td>
+            </tr>
+            <tr>
+              <td>Address</td>
+              <td>大阪府大阪市北区<br>長柄中１丁目７－７</td>
+            </tr>
+            <tr>
+              <td>Access</td>
+              <td>
+                谷町線 天神橋六丁目駅 徒歩3分
+                <div class="info-sub">JR 天満駅 徒歩10分</div>
+              </td>
+            </tr>
+            <tr>
+              <td>Phone</td>
+              <td><a href="tel:0668677616" style="color:inherit;text-decoration:none">06-6867-7616</a></td>
+            </tr>
+            <tr>
+              <td>Hours</td>
+              <td>
+                平日 10:00 〜 21:00
+                <div class="info-sub">土日 10:00 〜 20:00</div>
+              </td>
+            </tr>
+            <tr>
+              <td>Closed</td>
+              <td>月曜日</td>
+            </tr>
+          </table>
+          <div class="info-cta">
+            <a href="https://beauty.hotpepper.jp/slnH000636837/" target="_blank" rel="noopener" class="btn-primary">ネット予約</a>
+            <a href="tel:0668677616" class="btn-secondary">電話予約</a>
+          </div>
+        </div>
+        <div class="info-map fade-in">
+          <div class="info-map-dot"></div>
+          <p class="info-map-label">Hui. Umeda</p>
+          <p class="info-map-address">大阪市北区長柄中１丁目７－７<br>天神橋六丁目駅 徒歩3分</p>
+          <a href="https://maps.google.com/?q=大阪府大阪市北区長柄中1丁目7-7" target="_blank" rel="noopener" class="info-map-link">Google Maps で開く</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─ Footer ─ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Hui.</div>
+      <p class="footer-tagline">縮毛矯正 &amp; 髪質改善特化サロン — 梅田</p>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2024 Hui. Hair Design Studio. All rights reserved.</p>
+        <a href="https://beauty.hotpepper.jp/slnH000636837/" target="_blank" rel="noopener" class="footer-hp">HotPepper Beauty でご予約</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile floating button -->
+  <a href="https://beauty.hotpepper.jp/slnH000636837/" target="_blank" rel="noopener" class="float-reserve">
+    ご予約はこちら
+  </a>
+
+  <script>
+    // Nav scroll
+    const nav = document.getElementById('nav');
+    const onScroll = () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Fade in on scroll
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    fadeEls.forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
